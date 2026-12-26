@@ -1,0 +1,22 @@
+
+MP1
+
+El juego está completo y funciona de principio a fin (se probaron las
+3 formas de ganar). Pero el enunciado decía NO hacer nada
+adicional y se agregaron la tabla de debilidades no es la del
+enunciado (Agua no quedó débil a Fuego y el Incoloro debía ser
+débil a Psíquico). No existe la interfaz Activable (se llamó Effect) y
+los efectos están en un switch por nombre en vez de una clase por
+carta. Muy buen manejo de GitHub.
+
+
+MP2
+
+La interfaz es la más completa (transición, registro, botones que se deshabilitan y final con nueva
+partida o salir) y las reglas de evolución funcionan. Pero 5 de las 7 evoluciones tienen datos
+distintos al enunciado (Raichu, Charmeleon, Charizard, Blastoise y Wigglytuff), siguen los 8
+Pokémon extra del MP1 y se agregaron música y animaciones, aunque el enunciado decía no
+hacer nada adicional. La tabla de debilidades sigue mal. Fase 1 y Fase 2 son clases casi vacías (la
+etapa sigue siendo un número) y no existe la interfaz Activable. Al iniciar, el programa pregunta por
+consola si jugar en consola o en interfaz; el juego debía manejarse solo con la interfaz. Además,
+App.java tiene un comentario que dice que fue reconstruido con un decompilador de IntelliJ... que es eso

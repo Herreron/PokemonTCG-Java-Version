@@ -1,0 +1,23 @@
+TURN;8
+CURRENT;1
+POINTS;2;2
+NAME;1;Red
+DECKTYPE;1;Eléctrico
+ENERGY;1;1
+FLAGS;1;false;false;false;2
+HAND;1;Pocion,Investigacion del Profesor,Pikachu,Poke Ball
+DECK;1;Raichu,Zapdos ex,Electabuzz,Snorlax,Poke Ball,Investigacion del Profesor
+DISCARD;1;Wigglytuff,Jigglypuff,Electabuzz,Pocion
+ACTIVE;1;Zapdos ex;80;2;true
+BENCH;1;Raichu;70;2;true
+BENCH;1;Snorlax;150;1;false
+NAME;2;Blue
+DECKTYPE;2;Psíquico
+ENERGY;2;0
+FLAGS;2;false;false;false;2
+HAND;2;Turbo Velocidad,Pocion,Gastly
+DECK;2;Mewtwo ex,Gengar,Haunter,Wigglytuff,Turbo Velocidad,Pocion,Investigacion del Profesor
+DISCARD;2;Snorlax,Investigacion del Profesor,Jigglypuff
+ACTIVE;2;Mewtwo ex;100;2;true
+BENCH;2;Gengar;110;2;true
+BENCH;2;Haunter;70;1;true
