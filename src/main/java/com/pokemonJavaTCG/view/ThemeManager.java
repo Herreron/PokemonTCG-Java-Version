@@ -1,8 +1,9 @@
 package com.pokemonJavaTCG.view;
 
 import java.awt.Color;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
 import javax.swing.JPanel;
 
 public final class ThemeManager {
@@ -19,7 +20,7 @@ public final class ThemeManager {
 
     private static final ThemeManager INSTANCE = new ThemeManager();
 
-    private final List<JPanel> registeredBars = new ArrayList<>();
+    private final Set<JPanel> registeredBars = Collections.newSetFromMap(new WeakHashMap<>());
     private String currentThemeName = THEME_POKEBALL;
     private Color currentBarColor = COLOR_POKEBALL;
     private boolean fullScreenEnabled = false;
@@ -61,9 +62,7 @@ public final class ThemeManager {
         if (panel == null) {
             return;
         }
-        if (!registeredBars.contains(panel)) {
-            registeredBars.add(panel);
-        }
+        registeredBars.add(panel);
         panel.setBackground(currentBarColor);
         panel.repaint();
     }

@@ -6,6 +6,7 @@ import com.pokemonJavaTCG.model.cards.Attack;
 import com.pokemonJavaTCG.model.cards.PokemonCard;
 import com.pokemonJavaTCG.view.audio.AudioManager;
 import com.pokemonJavaTCG.view.audio.BackgroundMusic;
+import com.pokemonJavaTCG.view.data.PokemonMediaCatalog;
 import com.pokemonJavaTCG.view.dialogs.BattleDialogs;
 import com.pokemonJavaTCG.view.dialogs.TutorialDialogs;
 import com.pokemonJavaTCG.view.panels.CoinFlipPanel;
@@ -148,7 +149,7 @@ public class GuiView implements GameView {
     public Attack chooseAttack(PokemonCard attacker) {
         Attack attack = dialogs().chooseAttack(attacker);
         if (attack != null) {
-            AudioManager.getInstance().playEffect(attacker.getAudioPath());
+            AudioManager.getInstance().playEffect(PokemonMediaCatalog.getAudioPath(attacker));
         }
         return attack;
     }

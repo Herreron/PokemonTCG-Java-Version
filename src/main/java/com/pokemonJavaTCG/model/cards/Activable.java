@@ -8,4 +8,7 @@ public interface Activable {
     default boolean activateEffect(Game game, Player player, PokemonCard target) {
         return activateEffect(game, player);
     }
+    default boolean requiresWaterTarget() {
+        return false;
+    }
 }

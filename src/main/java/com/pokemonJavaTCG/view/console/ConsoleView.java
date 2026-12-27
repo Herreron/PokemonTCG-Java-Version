@@ -128,13 +128,13 @@ public class ConsoleView implements GameView {
     }
 
     private String chooseThemeDeck(String playerName) {
-        System.out.println("\nElije tu tipo de mazo \n" + playerName);
+        System.out.println("\nElige tu tipo de mazo \n" + playerName);
         System.out.println("1. Mazo de fuego");
         System.out.println("2. Mazo de agua");
         System.out.println("3. Mazo electrico");
         System.out.println("4. Mazo psiquico");
         System.out.println("5. Mi mazo guardado");
-        System.out.print("Escoje tu opcion: (1-5)");
+        System.out.print("Escoge tu opcion: (1-5)");
 
         int choice = readChoice(1, 5);
         switch (choice) {

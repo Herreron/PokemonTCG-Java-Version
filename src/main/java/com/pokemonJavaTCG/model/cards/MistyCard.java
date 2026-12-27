@@ -10,6 +10,11 @@ public class MistyCard extends TrainerCard {
     }
 
     @Override
+    public boolean requiresWaterTarget() {
+        return true;
+    }
+
+    @Override
     public boolean activateEffect(Game game, Player player, PokemonCard target) {
         if (player == null) {
             return false;

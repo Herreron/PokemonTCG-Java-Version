@@ -8,6 +8,7 @@ import com.pokemonJavaTCG.model.battlesystem.InvalidActionException;
 import com.pokemonJavaTCG.model.battlesystem.InvalidDeckException;
 import com.pokemonJavaTCG.model.battlesystem.Player;
 import com.pokemonJavaTCG.model.cards.AbstractCard;
+import com.pokemonJavaTCG.model.cards.Activable;
 import com.pokemonJavaTCG.model.cards.Attack;
 import com.pokemonJavaTCG.model.cards.PokemonCard;
 import com.pokemonJavaTCG.model.cards.Type;
@@ -186,12 +187,12 @@ public class GameController {
         try {
             current.validatePlayCard(card);
 
-            // Misty pide objetivo
+            // Cartas que requieren elegir un Pokémon de Agua objetivo (p. ej. Misty)
             PokemonCard target = null;
-            if ("Misty".equals(card.getName())) {
+            if (card instanceof Activable activable && activable.requiresWaterTarget()) {
                 ArrayList<PokemonCard> waterPokemon = getWaterPokemonInPlay(current);
                 if (waterPokemon.isEmpty()) {
-                    view.showError("No tienes Pokémon de Agua en juego para usar Misty.");
+                    view.showError("No tienes Pokémon de Agua en juego para usar " + card.getName() + ".");
                     return false;
                 }
                 target = view.choosePokemon("¿A qué Pokémon de Agua le das la energía?", waterPokemon, true);

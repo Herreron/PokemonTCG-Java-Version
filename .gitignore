@@ -1,7 +1,13 @@
 *.class
+/bin/
+/out/
+/target/
+/data/
+/.idea/
+*.iml
 .vscode/*
 !.vscode/settings.json
-bin/
-
+/.github/modernize/
 *.bkp
 .$*
+.DS_Store

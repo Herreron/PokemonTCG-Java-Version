@@ -26,7 +26,7 @@ import javax.swing.ImageIcon;
 
 public final class ResourceManager {
 
-    private static final String[] RESOURCE_ROOTS = {"App/resources", "resources", "../resources"};
+    private static final String[] RESOURCE_ROOTS = {"src/main/resources", "resources", "../resources"};
 
     private ResourceManager() {
     }

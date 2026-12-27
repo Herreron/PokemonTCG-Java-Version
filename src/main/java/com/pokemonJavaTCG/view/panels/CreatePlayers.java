@@ -9,9 +9,6 @@ import com.pokemonJavaTCG.view.dialogs.PlayerDialogs;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Font;
-import java.awt.LayoutManager;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import javax.swing.ImageIcon;
@@ -20,161 +17,165 @@ import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import javax.swing.border.Border;
+import javax.swing.SwingConstants;
 
 public class CreatePlayers extends JPanel {
-    private static final String NAME_PLACEHOLDER = "Escribe tu nombre |";
-    private JPanel redPaneltop;
-    private JPanel redPanelbottom;
-    private JPanel bluePanelVerticalRight;
-    private JLabel lblJugador;
-    private JTextField txtNombre;
-    private JComboBox<String> cmbDeck;
-    private JButton btnSiguiente;
-    private JLabel pokeballsVerticales;
-    private JLabel logoSmall;
-    private int numeroJugador;
-    private String nombreP1;
-    private String deckP1;
-    private JPanel containerRef;
-    private GuiView view;
 
-    public CreatePlayers(JPanel container, int numeroJugador, GuiView view) {
-        this.containerRef = container;
-        this.numeroJugador = numeroJugador;
-        this.view = view;
-        this.initComponents();
+    private static final String NAME_PLACEHOLDER = "Escribe tu nombre |";
+    private static final Color ACCENT_BLUE = new Color(14, 76, 117);
+
+    private final JPanel container;
+    private final int playerNumber;
+    private final GuiView view;
+    private final String playerOneName;
+    private final String playerOneDeck;
+
+    private JTextField txtName;
+    private JComboBox<String> cmbDeck;
+
+    public CreatePlayers(JPanel container, int playerNumber, GuiView view) {
+        this(container, playerNumber, view, null, null);
     }
 
-    public CreatePlayers(JPanel container, int numeroJugador, GuiView view, String nombreP1, String deckP1) {
-        this.containerRef = container;
-        this.numeroJugador = numeroJugador;
+    public CreatePlayers(JPanel container, int playerNumber, GuiView view,
+            String playerOneName, String playerOneDeck) {
+        this.container = container;
+        this.playerNumber = playerNumber;
         this.view = view;
-        this.nombreP1 = nombreP1;
-        this.deckP1 = deckP1;
-        this.initComponents();
+        this.playerOneName = playerOneName;
+        this.playerOneDeck = playerOneDeck;
+        initComponents();
     }
 
     private void initComponents() {
-        this.setBackground(Color.WHITE);
-        this.setLayout((LayoutManager)null);
-        this.bluePanelVerticalRight = new JPanel();
-        this.bluePanelVerticalRight.setBackground(new Color(14, 76, 117));
-        this.bluePanelVerticalRight.setBounds(700, 0, 100, 500);
-        this.add(this.bluePanelVerticalRight);
-        this.redPaneltop = new JPanel();
-        ThemeManager.getInstance().registerBarPanel(this.redPaneltop);
-        this.redPaneltop.setBounds(0, 0, 700, 110);
-        this.add(this.redPaneltop);
-        this.redPanelbottom = new JPanel();
-        ThemeManager.getInstance().registerBarPanel(this.redPanelbottom);
-        this.redPanelbottom.setLayout(null);
-        this.redPanelbottom.setBounds(0, 390, 700, 110);
-        this.add(this.redPanelbottom);
-        String[] opcionesDeck = new String[]{"Escoje tu Deck...", "Fuego", "Agua", "Eléctrico", "Psíquico",
-                GameController.SAVED_DECK};
-        this.cmbDeck = new JComboBox<>(opcionesDeck);
-        this.cmbDeck.setFont(new Font("SansSerif", 1, 18));
-        this.cmbDeck.setBackground(Color.WHITE);
-        this.lblJugador = new JLabel("Jugador " + this.numeroJugador, 0);
-        this.lblJugador.setOpaque(true);
-        this.lblJugador.setBackground(new Color(14, 76, 117));
-        this.lblJugador.setForeground(Color.WHITE);
-        this.lblJugador.setFont(new Font("SansSerif", 1, 18));
-        this.txtNombre = new JTextField(NAME_PLACEHOLDER);
-        this.txtNombre.setFont(new Font("SansSerif", 1, 22));
-        this.txtNombre.setBorder((Border)null);
-        this.txtNombre.addFocusListener(new FocusAdapter() {
+        setBackground(Color.WHITE);
+        setLayout(null);
+
+        JPanel rightBluePanel = new JPanel();
+        rightBluePanel.setBackground(ACCENT_BLUE);
+        rightBluePanel.setBounds(700, 0, 100, 500);
+        add(rightBluePanel);
+
+        JPanel topBar = new JPanel();
+        ThemeManager.getInstance().registerBarPanel(topBar);
+        topBar.setBounds(0, 0, 700, 110);
+        add(topBar);
+
+        JPanel bottomBar = new JPanel();
+        ThemeManager.getInstance().registerBarPanel(bottomBar);
+        bottomBar.setLayout(null);
+        bottomBar.setBounds(0, 390, 700, 110);
+        add(bottomBar);
+
+        String[] deckOptions = {
+            "Elige tu mazo...",
+            "Fuego",
+            "Agua",
+            "Eléctrico",
+            "Psíquico",
+            GameController.SAVED_DECK
+        };
+        cmbDeck = new JComboBox<>(deckOptions);
+        cmbDeck.setFont(new Font("SansSerif", Font.BOLD, 18));
+        cmbDeck.setBackground(Color.WHITE);
+
+        JLabel lblPlayer = new JLabel("Jugador " + playerNumber, SwingConstants.CENTER);
+        lblPlayer.setOpaque(true);
+        lblPlayer.setBackground(ACCENT_BLUE);
+        lblPlayer.setForeground(Color.WHITE);
+        lblPlayer.setFont(new Font("SansSerif", Font.BOLD, 18));
+
+        txtName = new JTextField(NAME_PLACEHOLDER);
+        txtName.setFont(new Font("SansSerif", Font.BOLD, 22));
+        txtName.setBorder(null);
+        txtName.addFocusListener(new FocusAdapter() {
+            @Override
             public void focusGained(FocusEvent e) {
-                if (CreatePlayers.this.txtNombre.getText().equals(NAME_PLACEHOLDER)) {
-                    CreatePlayers.this.txtNombre.setText("");
+                if (txtName.getText().equals(NAME_PLACEHOLDER)) {
+                    txtName.setText("");
                 }
-
             }
 
+            @Override
             public void focusLost(FocusEvent e) {
-                if (CreatePlayers.this.txtNombre.getText().isEmpty()) {
-                    CreatePlayers.this.txtNombre.setText(NAME_PLACEHOLDER);
+                if (txtName.getText().isEmpty()) {
+                    txtName.setText(NAME_PLACEHOLDER);
                 }
-
             }
         });
-        if (this.numeroJugador == 1) {
-            this.lblJugador.setBounds(50, 160, 130, 40);
-            this.txtNombre.setBounds(50, 210, 300, 40);
-            this.cmbDeck.setBounds(450, 210, 210, 40);
+
+        if (playerNumber == 1) {
+            lblPlayer.setBounds(50, 160, 130, 40);
+            txtName.setBounds(50, 210, 300, 40);
+            cmbDeck.setBounds(450, 210, 210, 40);
         } else {
-            this.cmbDeck.setBounds(80, 210, 210, 40);
-            this.lblJugador.setBounds(450, 160, 130, 40);
-            this.txtNombre.setBounds(450, 210, 220, 40);
+            cmbDeck.setBounds(80, 210, 210, 40);
+            lblPlayer.setBounds(450, 160, 130, 40);
+            txtName.setBounds(450, 210, 220, 40);
         }
 
-        this.add(this.lblJugador);
-        this.setComponentZOrder(this.lblJugador, 0);
-        this.add(this.txtNombre);
-        this.setComponentZOrder(this.txtNombre, 0);
-        this.add(this.cmbDeck);
-        this.setComponentZOrder(this.cmbDeck, 0);
-        this.btnSiguiente = new JButton("Siguiente");
-        this.btnSiguiente.setBackground(new Color(14, 76, 117));
-        this.btnSiguiente.setForeground(Color.WHITE);
-        this.btnSiguiente.setFont(new Font("SansSerif", 1, 18));
-        this.btnSiguiente.setFocusPainted(false);
-        this.btnSiguiente.setBounds(530, 30, 140, 45);
-        this.redPanelbottom.add(this.btnSiguiente);
-        this.pokeballsVerticales = new JLabel("", 0);
-        ImageIcon iconPokeballs = ResourceManager.loadIcon("/images/windowsAccessories/vertical_pokeballs_recortadas.png", 100, 380);
-        if (iconPokeballs != null) {
-            this.pokeballsVerticales.setIcon(iconPokeballs);
+        add(lblPlayer);
+        setComponentZOrder(lblPlayer, 0);
+        add(txtName);
+        setComponentZOrder(txtName, 0);
+        add(cmbDeck);
+        setComponentZOrder(cmbDeck, 0);
+
+        JButton btnNext = new JButton("Siguiente");
+        btnNext.setBackground(ACCENT_BLUE);
+        btnNext.setForeground(Color.WHITE);
+        btnNext.setFont(new Font("SansSerif", Font.BOLD, 18));
+        btnNext.setFocusPainted(false);
+        btnNext.setBounds(530, 30, 140, 45);
+        btnNext.addActionListener(e -> handleNext());
+        bottomBar.add(btnNext);
+
+        JLabel verticalPokeballs = new JLabel("", SwingConstants.CENTER);
+        ImageIcon pokeballsIcon = ResourceManager.loadIcon(
+                "/images/windowsAccessories/vertical_pokeballs_recortadas.png", 100, 380);
+        if (pokeballsIcon != null) {
+            verticalPokeballs.setIcon(pokeballsIcon);
         }
+        verticalPokeballs.setBounds(700, 5, 100, 380);
+        add(verticalPokeballs);
+        setComponentZOrder(verticalPokeballs, 0);
 
-        this.pokeballsVerticales.setBounds(700, 5, 100, 380);
-        this.add(this.pokeballsVerticales);
-        this.setComponentZOrder(this.pokeballsVerticales, 0);
-        this.logoSmall = new JLabel();
-        ImageIcon iconLogo2 = ResourceManager.loadIcon("/images/windowsAccessories/logo2.png", 90, 90);
-        if (iconLogo2 != null) {
-            this.logoSmall.setIcon(iconLogo2);
+        JLabel logoSmall = new JLabel();
+        ImageIcon logoIcon = ResourceManager.loadIcon("/images/windowsAccessories/logo2.png", 90, 90);
+        if (logoIcon != null) {
+            logoSmall.setIcon(logoIcon);
         }
-
-        this.logoSmall.setBounds(705, 395, 90, 90);
-        this.add(this.logoSmall);
-        this.setComponentZOrder(this.logoSmall, 0);
-        this.btnSiguiente.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                String nombreActual = CreatePlayers.this.txtNombre.getText().trim();
-                String deckActual = (String)CreatePlayers.this.cmbDeck.getSelectedItem();
-                if (ValidationUtil.isPlayerNameEntered(nombreActual, NAME_PLACEHOLDER) && CreatePlayers.this.cmbDeck.getSelectedIndex() != 0) {
-                    if (ValidationUtil.hasForbiddenChar(nombreActual)) {
-                        PlayerDialogs.showForbiddenChar(CreatePlayers.this);
-                        return;
-                    }
-                    if (CreatePlayers.this.numeroJugador == 2 && nombreActual.equalsIgnoreCase(CreatePlayers.this.nombreP1)) {
-                        PlayerDialogs.showDuplicatePlayerName(CreatePlayers.this);
-                        return;
-                    }
-                    if (CreatePlayers.this.numeroJugador == 1) {
-                        CreatePlayers panelP2 = new CreatePlayers(CreatePlayers.this.containerRef, 2, CreatePlayers.this.view, nombreActual, deckActual);
-                        CreatePlayers.this.containerRef.add(panelP2, "PLAYER2");
-                        CardLayout cl = (CardLayout)CreatePlayers.this.containerRef.getLayout();
-                        cl.show(CreatePlayers.this.containerRef, "PLAYER2");
-                    } else {
-                        CoinFlipPanel coinPanel = new CoinFlipPanel(
-                                CreatePlayers.this.view,
-                                CreatePlayers.this.nombreP1,
-                                CreatePlayers.this.deckP1,
-                                nombreActual,
-                                deckActual);
-                        CreatePlayers.this.containerRef.add(coinPanel, "COIN_FLIP");
-                        CardLayout cl = (CardLayout)CreatePlayers.this.containerRef.getLayout();
-                        cl.show(CreatePlayers.this.containerRef, "COIN_FLIP");
-                    }
-
-                } else {
-                    PlayerDialogs.showMissingPlayerData(CreatePlayers.this);
-                }
-            }
-        });
+        logoSmall.setBounds(705, 395, 90, 90);
+        add(logoSmall);
+        setComponentZOrder(logoSmall, 0);
     }
 
+    private void handleNext() {
+        String currentName = txtName.getText().trim();
+        String currentDeck = (String) cmbDeck.getSelectedItem();
+
+        if (!ValidationUtil.isPlayerNameEntered(currentName, NAME_PLACEHOLDER) || cmbDeck.getSelectedIndex() == 0) {
+            PlayerDialogs.showMissingPlayerData(this);
+            return;
+        }
+        if (ValidationUtil.hasForbiddenChar(currentName)) {
+            PlayerDialogs.showForbiddenChar(this);
+            return;
+        }
+        if (playerNumber == 2 && currentName.equalsIgnoreCase(playerOneName)) {
+            PlayerDialogs.showDuplicatePlayerName(this);
+            return;
+        }
+
+        CardLayout layout = (CardLayout) container.getLayout();
+        if (playerNumber == 1) {
+            CreatePlayers playerTwoPanel = new CreatePlayers(container, 2, view, currentName, currentDeck);
+            container.add(playerTwoPanel, "PLAYER2");
+            layout.show(container, "PLAYER2");
+        } else {
+            CoinFlipPanel coinPanel = new CoinFlipPanel(view, playerOneName, playerOneDeck, currentName, currentDeck);
+            container.add(coinPanel, "COIN_FLIP");
+            layout.show(container, "COIN_FLIP");
+        }
+    }
 }

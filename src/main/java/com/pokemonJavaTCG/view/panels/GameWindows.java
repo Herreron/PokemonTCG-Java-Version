@@ -12,6 +12,7 @@ import com.pokemonJavaTCG.view.components.HandPanel;
 import com.pokemonJavaTCG.view.components.PlayerFieldPanel;
 import com.pokemonJavaTCG.view.components.PokemonSlotPanel;
 import com.pokemonJavaTCG.view.components.RoundedPanel;
+import com.pokemonJavaTCG.view.data.PokemonMediaCatalog;
 import com.pokemonJavaTCG.view.data.VisualCardData;
 import com.pokemonJavaTCG.view.data.VisualPokemonData;
 import com.pokemonJavaTCG.view.dialogs.BattleDialogs;
@@ -170,8 +171,8 @@ public class GameWindows extends JPanel implements Rescalable {
         if (pokemon == null) {
             return null;
         }
-        return new VisualPokemonData(pokemon.getName(), pokemon.getImagePath(),
-                pokemon.getAudioPath(), pokemon.getHealthPoints(), pokemon.getMaxHealthPoints(),
+        return new VisualPokemonData(pokemon.getName(), PokemonMediaCatalog.getImagePath(pokemon),
+                PokemonMediaCatalog.getAudioPath(pokemon), pokemon.getHealthPoints(), pokemon.getMaxHealthPoints(),
                 energyType, getEnergyDisplayName(energyType), pokemon.getAttachedEnergy(), retreatCost,
                 pokemon.getStageName());
     }
@@ -185,26 +186,7 @@ public class GameWindows extends JPanel implements Rescalable {
     }
 
     private String buildSpritePath(AbstractCard card) {
-        if (card instanceof PokemonCard) {
-            return ((PokemonCard) card).getImagePath();
-        }
-        String name = card.getName();
-        if (name.equals("Pocion") || name.equals("Poción")) {
-            return "/images/objects/potion.png";
-        }
-        if (name.equals("Poke Ball")) {
-            return "/images/objects/pokeball.png";
-        }
-        if (name.equals("Turbo Velocidad")) {
-            return "/images/objects/x-speed.png";
-        }
-        if (name.equals("Investigacion del Profesor")) {
-            return "/images/trainers/oak.png";
-        }
-        if (name.equals("Misty")) {
-            return "/images/trainers/misty.png";
-        }
-        return null;
+        return PokemonMediaCatalog.getCardSpritePath(card);
     }
 
     // =========================================================
@@ -495,7 +477,7 @@ public class GameWindows extends JPanel implements Rescalable {
             clearSelection();
             if (controller.evolve(pokemon)) {
                 PokemonCard evolution = getPokemonInSlot(slot);
-                AudioManager.getInstance().playEffect(evolution.getAudioPath());
+                AudioManager.getInstance().playEffect(PokemonMediaCatalog.getAudioPath(evolution));
                 dialogs.showEvolution(pokemon.getName(), evolution.getName());
             }
             return;
@@ -524,7 +506,7 @@ public class GameWindows extends JPanel implements Rescalable {
         clearSelection();
         pendingBenchSlot = slot.getSlotType() - 1;
         if (controller.placeOnBench(pokemon)) {
-            AudioManager.getInstance().playEffect(pokemon.getAudioPath());
+            AudioManager.getInstance().playEffect(PokemonMediaCatalog.getAudioPath(pokemon));
         }
         pendingBenchSlot = -1;
     }
